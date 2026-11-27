@@ -1,8 +1,8 @@
 - type: entity
+  abstract: true
   parent: [ SimpleMobBase, MobCombat, BaseMobHemocyanin ] # TODO deal with hunger/thirst from SimpleMobBase
   id: MobTerrorSpider
   name: terror spider
-  abstract: true
   components:
   - type: Bloodstream
     bloodReferenceSolution:
@@ -80,17 +80,26 @@
       Unsexed: UnisexArachnid
   - type: TypingIndicator
     proto: spider
-  - type: ReplacementAccent
-    accent: xeno
+# TODO make this work with hivemind
+#  - type: ReplacementAccent
+#    accent: xeno
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - TerrorSpiderHiveMind
+  - type: ActiveRadio
+    globalRecieve: true
+    channels:
+    - TerrorSpiderHiveMind
   - type: Tag # TODO needed?
     tags:
     - DoorBumpOpener
     - FootstepSound
 
 - type: entity
+  abstract: true
   id: MobTerrorSpiderDoorPry
   parent: MobTerrorSpider
-  abstract: true
   components:
   - type: Prying
     pryPowered: true
@@ -98,11 +107,21 @@
     speedModifier: 2
     useSound:
       path: /Audio/Items/crowbar.ogg
+  - type: HTN
+    rootTask:
+      task: XenoCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
 
 - type: entity
+  abstract: true
   id: MobTerrorSpiderInjector
   parent: MobTerrorSpider
-  abstract: true
   components:
   - type: MeleeChemicalInjector
     transferAmount: 5
