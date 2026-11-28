@@ -203,3 +203,16 @@
     entities:
       tags:
       - GreyTerrorSpiderStealth
+
+- type: entity
+  id: MobGreenTerrorSpider
+  parent: MobTerrorSpider
+  name: green terror spider
+  description: An ominous-looking green spider. It has a small egg-sac attached to it, and dried blood stains on its carapace.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: spider
+      sprite: _DV/Mobs/TerrorSpiders/green.rsi
