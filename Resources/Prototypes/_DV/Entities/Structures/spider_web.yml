@@ -1,7 +1,7 @@
 - type: entity
+  abstract: true
   parent: SpiderWeb
   id: SpiderWebTerrorSpider
-  abstract: true
   name: terror spider web
   components:
   - type: Flammable
@@ -44,3 +44,13 @@
   - type: Tag
     tags:
     - GreyTerrorSpiderStealth
+
+- type: entity
+  parent: SpiderWebTerrorSpider
+  id: SpiderWebSlimy
+  name: slimy web
+  description: This web is partly composed of strands of green slime
+  components:
+  - type: Sprite
+    color: "#73d655ff"
+  # TODO blinding
