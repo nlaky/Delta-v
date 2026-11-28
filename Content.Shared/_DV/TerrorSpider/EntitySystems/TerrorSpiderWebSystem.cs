@@ -3,6 +3,8 @@ using Content.Shared.Actions;
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.SurveillanceCamera;
+using Content.Shared.SurveillanceCamera.Components;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.TerrorSpider.EntitySystems;
@@ -40,15 +42,22 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         if (!CanWrapTarget(ent, args.Target))
             return;
 
-        _popup.PopupPredicted("terror-spider-web-begin-wrap-target", args.Target, ent, PopupType.LargeCaution);
-
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, ent, ent.Comp.WrapTime, new TerrorSpiderWebDoAfterEvent(), ent, args.Target)
+        var success = _doAfter.TryStartDoAfter(
+            new DoAfterArgs(EntityManager, ent, ent.Comp.WrapTime, new TerrorSpiderWebDoAfterEvent(), ent, args.Target)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
             BreakOnWeightlessMove = true,
+            BlockDuplicate = true,
         });
 
+        if (!success)
+        {
+            _popup.PopupClient("terror-spider-web-already-wrapping-target", args.Target, ent);
+            return;
+        }
+
+        _popup.PopupPredicted("terror-spider-web-begin-wrap-target", args.Target, ent, PopupType.LargeCaution);
         args.Handled = true;
     }
 
@@ -77,13 +86,13 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         if (!Resolve(target, ref wrappable, false)
             || wrappable.Wrapped)
         {
-            _popup.PopupPredicted("terror-spider-web-cannot-wrap-target", target, wrapper);
+            _popup.PopupClient("terror-spider-web-cannot-wrap-target", target, wrapper);
             return false;
         }
 
         if (_mobState.IsAlive(target)) // Can wrap crit too
         {
-            _popup.PopupPredicted("terror-spider-web-must-be-dead", target, wrapper, PopupType.MediumCaution);
+            _popup.PopupClient("terror-spider-web-must-be-dead", target, wrapper);
             return false;
         }
 
