@@ -15,3 +15,21 @@
   components:
   - type: Action
     useDelay: 20
+
+- type: entity
+  parent: BaseAction
+  id: ActionTerrorSpiderWrap
+  name: Wrap Victim
+  description: Wrap a humanoid victim in webs to consume
+  components:
+  - type: Action
+    useDelay: 0
+    itemIconStyle: BigAction
+    icon:
+      sprite: _DV/Objects/Misc/cocoon.rsi
+      state: cocoon2
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:TerrorSpiderWebWrapActionEvent {}
+    canTargetSelf: false
