@@ -73,11 +73,17 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
         if (!success)
         {
-            _popup.PopupClient("terror-spider-web-already-wrapping-target", args.Target, ent);
+            _popup.PopupClient(Loc.GetString("terror-spider-web-already-wrapping-target"), args.Target, ent);
             return;
         }
 
-        _popup.PopupPredicted("terror-spider-web-begin-wrap-target", args.Target, ent, PopupType.LargeCaution);
+        _popup.PopupPredicted(
+            Loc.GetString("terror-spider-web-begin-wrap-target-user", ("target", args.Target)),
+            Loc.GetString("terror-spider-web-begin-wrap-target-others", ("spider", ent), ("target", args.Target)),
+            args.Target,
+            ent,
+            PopupType.LargeCaution);
+
         args.Handled = true;
     }
 
@@ -94,7 +100,12 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
         ent.Comp.VictimsWrapped++; // TODO move this to when you drink their organs
 
-        _popup.PopupPredicted("terror-spider-web-finish-wrap-target", target, ent, PopupType.LargeCaution);
+        _popup.PopupPredicted(
+            Loc.GetString("terror-spider-web-finish-wrap-target-user", ("target", target)),
+            Loc.GetString("terror-spider-web-finish-wrap-target-others", ("spider", ent), ("target", target)),
+            target,
+            ent,
+            PopupType.LargeCaution);
 
         var ev = new TerrorSpiderWebbedEvent(GetNetEntity(ent));
         RaiseLocalEvent(target, ev);
@@ -120,13 +131,13 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         if (!Resolve(target, ref wrappable, false)
             || IsWrapped(target))
         {
-            _popup.PopupClient("terror-spider-web-cannot-wrap-target", target, wrapper);
+            _popup.PopupClient(Loc.GetString("terror-spider-web-cannot-wrap-target", ("target", target)), target, wrapper);
             return false;
         }
 
         if (_mobState.IsAlive(target)) // Can wrap crit too
         {
-            _popup.PopupClient("terror-spider-web-must-be-dead", target, wrapper);
+            _popup.PopupClient(Loc.GetString("terror-spider-web-must-be-dead", ("target", target)), target, wrapper);
             return false;
         }
 
