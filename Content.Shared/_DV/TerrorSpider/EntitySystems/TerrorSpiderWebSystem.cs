@@ -1,5 +1,7 @@
+using System.Linq;
 using Content.Shared._DV.TerrorSpider.Components;
 using Content.Shared.Actions;
+using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -30,6 +32,18 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebWrapActionEvent>(OnWrapAction);
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebDoAfterEvent>(OnWebWrapDoAfter);
+
+        SubscribeLocalEvent<TerrorSpiderCocoonComponent, DestructionEventArgs>(OnCocoonDestruction);
+    }
+
+    private void OnCocoonDestruction(Entity<TerrorSpiderCocoonComponent> ent, ref DestructionEventArgs args)
+    {
+        var victimContainer = _container.GetContainer(ent, ent.Comp.VictimContainerName);
+
+        foreach (var contained in victimContainer.ContainedEntities.ToArray())
+        {
+            _container.Remove(contained, victimContainer);
+        }
     }
 
     private void OnComponentInit(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentInit args)
@@ -118,13 +132,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed partial class TerrorSpiderWebDoAfterEvent : DoAfterEvent
-{
-    public override DoAfterEvent Clone()
-    {
-        return this;
-    }
-}
+public sealed partial class TerrorSpiderWebDoAfterEvent : SimpleDoAfterEvent;
 
 // TODO move this to somewhere where events can be
 [Serializable, NetSerializable]
