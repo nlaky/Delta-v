@@ -3,8 +3,8 @@ using Content.Shared.Actions;
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
-using Content.Shared.SurveillanceCamera;
-using Content.Shared.SurveillanceCamera.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.TerrorSpider.EntitySystems;
@@ -15,6 +15,9 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
@@ -29,7 +32,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
     private void OnComponentInit(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentInit args)
     {
-        _actions.AddAction(ent, ent.Comp.ActionProto);
+        _actions.AddAction(ent, ent.Comp.ActionPrototype);
     }
 
     private void OnComponentRemove(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentRemove args)
@@ -74,7 +77,15 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
         _popup.PopupPredicted("terror-spider-web-finish-wrap-target", target, ent, PopupType.LargeCaution);
 
-        // TODO wrap visuals
+        var targetTransform = Transform(target);
+        var cocoon = PredictedSpawnAtPosition(_random.Pick(ent.Comp.CocoonPrototypes), targetTransform.Coordinates);
+        _transform.SetLocalRotation(cocoon, targetTransform.LocalRotation);
+
+        var cocconComp = EnsureComp<TerrorSpiderCocoonComponent>(cocoon);
+
+        var victimContainer = _container.EnsureContainer<Container>(cocoon, cocconComp.VictimContainerName);
+        _container.Insert(target, victimContainer);
+
         var ev = new TerrorSpiderWebbedEvent(GetNetEntity(ent));
         RaiseLocalEvent(target, ev);
 

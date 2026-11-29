@@ -17,7 +17,10 @@ public sealed partial class TerrorSpiderWebWrapperComponent : Component
     public int VictimsWrapped = 0;
 
     [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionProto = "ActionTerrorSpiderWrap";
+    public string ActionPrototype = "ActionTerrorSpiderWrap";
+
+    [DataField]
+    public List<ProtoId<EntityPrototype>> CocoonPrototypes = new() {"TerrorSpiderCocoon1"};
 }
 
 public sealed partial class TerrorSpiderWebWrapActionEvent : EntityTargetActionEvent;
