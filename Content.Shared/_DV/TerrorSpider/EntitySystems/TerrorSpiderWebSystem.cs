@@ -28,7 +28,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, ComponentRemove>(OnComponentRemove);
+        SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, ComponentShutdown>(OnComponentShutdown);
 
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebWrapActionEvent>(OnWrapAction);
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebDoAfterEvent>(OnWebWrapDoAfter);
@@ -48,12 +48,12 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
     private void OnComponentInit(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentInit args)
     {
-        _actions.AddAction(ent, ent.Comp.ActionPrototype);
+        ent.Comp.WrapAction = _actions.AddAction(ent, ent.Comp.ActionPrototype);
     }
 
-    private void OnComponentRemove(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentRemove args)
+    private void OnComponentShutdown(Entity<TerrorSpiderWebWrapperComponent> ent, ref ComponentShutdown args)
     {
-        // TODO
+        _actions.RemoveAction(ent.Owner, ent.Comp.WrapAction);
     }
 
     private void OnWrapAction(Entity<TerrorSpiderWebWrapperComponent> ent, ref TerrorSpiderWebWrapActionEvent args)
