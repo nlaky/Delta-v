@@ -1,0 +1,91 @@
+- type: entity
+  abstract: true
+  id: BaseTerrorSpiderCocoon
+  name: cocoon
+  description: Something wrapped in silky spider web.
+  suffix: Terror Spider
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.5,0.25,0.5"
+        density: 190
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: GravityAffected
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: RequireProjectileTarget
+  - type: ContainerContainer
+    containers:
+      victim_container: !type:Container
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible # TODO balance
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/poster_broken.ogg
+          params:
+            volume: -4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/poster_broken.ogg
+          params:
+            volume: -4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: TerrorSpiderCocoon
+
+- type: entity
+  parent: BaseTerrorSpiderCocoon
+  id: TerrorSpiderCocoon1
+  name: cocoon
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _DV/Objects/Misc/cocoon.rsi
+      state: cocoon1
+
+- type: entity
+  parent: BaseTerrorSpiderCocoon
+  id: TerrorSpiderCocoon2
+  name: cocoon
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _DV/Objects/Misc/cocoon.rsi
+      state: cocoon2
+
+- type: entity
+  parent: BaseTerrorSpiderCocoon
+  id: TerrorSpiderCocoon3
+  name: cocoon
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _DV/Objects/Misc/cocoon.rsi
+      state: cocoon3
