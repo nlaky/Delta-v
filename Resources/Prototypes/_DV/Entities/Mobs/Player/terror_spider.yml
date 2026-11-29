@@ -91,6 +91,11 @@
     globalRecieve: true
     channels:
     - TerrorSpiderHiveMind
+  - type: TerrorSpiderWebWrapper
+    cocoonPrototypes:
+    - TerrorSpiderCocoon1
+    - TerrorSpiderCocoon2
+    - TerrorSpiderCocoon3
   - type: Tag # TODO needed?
     tags:
     - DoorBumpOpener

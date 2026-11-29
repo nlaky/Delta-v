@@ -173,6 +173,7 @@
   - type: Carriable
   - type: GrappleTarget # Allow targets to be grappled
   - type: RMCSetPose # RMC pose port
+  - type: TerrorSpiderWebWrappable
   # DeltaV End.
 
 - type: entity
