@@ -82,6 +82,9 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 
     private void OnWebWrapDoAfter(Entity<TerrorSpiderWebWrapperComponent> ent, ref TerrorSpiderWebDoAfterEvent args)
     {
+        if (args.Cancelled)
+            return;
+
         // check if someone else has wrapped them
         if (args.Target is not { } target
             || !TryComp(target, out TerrorSpiderWebWrappableComponent? wrappable)
