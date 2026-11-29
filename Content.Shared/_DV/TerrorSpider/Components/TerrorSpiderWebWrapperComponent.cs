@@ -21,6 +21,9 @@ public sealed partial class TerrorSpiderWebWrapperComponent : Component
 
     [DataField]
     public List<ProtoId<EntityPrototype>> CocoonPrototypes = new() {"TerrorSpiderCocoon1"};
+
+    [DataField]
+    public EntityUid? WrapAction;
 }
 
 public sealed partial class TerrorSpiderWebWrapActionEvent : EntityTargetActionEvent;
