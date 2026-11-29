@@ -4,6 +4,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 
@@ -18,6 +19,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -72,22 +74,26 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
             || !CanWrapTarget(ent, target, wrappable))
             return;
 
-        wrappable.Wrapped = true;
+        wrappable.Wrapped = true; // TODO set to false when cocoon destroyed/get rid of entirely
         ent.Comp.VictimsWrapped++; // TODO move this to when you drink their organs
 
         _popup.PopupPredicted("terror-spider-web-finish-wrap-target", target, ent, PopupType.LargeCaution);
 
+        var ev = new TerrorSpiderWebbedEvent(GetNetEntity(ent));
+        RaiseLocalEvent(target, ev);
+
+        // spawning prediction is jank
+        if (_net.IsClient)
+            return;
+
         var targetTransform = Transform(target);
-        var cocoon = PredictedSpawnAtPosition(_random.Pick(ent.Comp.CocoonPrototypes), targetTransform.Coordinates);
+        var cocoon = SpawnAtPosition(_random.Pick(ent.Comp.CocoonPrototypes), targetTransform.Coordinates);
         _transform.SetLocalRotation(cocoon, targetTransform.LocalRotation);
 
         var cocconComp = EnsureComp<TerrorSpiderCocoonComponent>(cocoon);
 
         var victimContainer = _container.EnsureContainer<Container>(cocoon, cocconComp.VictimContainerName);
         _container.Insert(target, victimContainer);
-
-        var ev = new TerrorSpiderWebbedEvent(GetNetEntity(ent));
-        RaiseLocalEvent(target, ev);
 
         Dirty(ent);
     }
