@@ -88,7 +88,6 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
             || !CanWrapTarget(ent, target, wrappable))
             return;
 
-        wrappable.Wrapped = true; // TODO set to false when cocoon destroyed/get rid of entirely
         ent.Comp.VictimsWrapped++; // TODO move this to when you drink their organs
 
         _popup.PopupPredicted("terror-spider-web-finish-wrap-target", target, ent, PopupType.LargeCaution);
@@ -115,7 +114,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
     private bool CanWrapTarget(Entity<TerrorSpiderWebWrapperComponent> wrapper, EntityUid target, TerrorSpiderWebWrappableComponent? wrappable = null)
     {
         if (!Resolve(target, ref wrappable, false)
-            || wrappable.Wrapped)
+            || IsWrapped(target))
         {
             _popup.PopupClient("terror-spider-web-cannot-wrap-target", target, wrapper);
             return false;
@@ -128,6 +127,12 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         }
 
         return true;
+    }
+
+    private bool IsWrapped(EntityUid ent)
+    {
+        // TODO check that this actually works
+        return HasComp<TerrorSpiderCocoonComponent>(Transform(ent).ParentUid);
     }
 }
 
