@@ -68,6 +68,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
             BreakOnMove = true,
             BreakOnWeightlessMove = true,
             BlockDuplicate = true,
+            DuplicateCondition = DuplicateConditions.SameEvent,
         });
 
         if (!success)
