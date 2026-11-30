@@ -20,7 +20,7 @@
   parent: BaseAction
   id: ActionTerrorSpiderWrap
   name: Wrap Victim
-  description: Wrap a humanoid victim in webs to consume
+  description: Wrap a humanoid victim in webs
   components:
   - type: Action
     useDelay: 0
@@ -32,4 +32,22 @@
     interactOnMiss: false
   - type: EntityTargetAction
     event: !type:TerrorSpiderWebWrapActionEvent {}
+    canTargetSelf: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionTerrorSpiderConsume
+  name: Consume Victim
+  description: Consume a humanoid victim wrapped in webs
+  components:
+  - type: Action
+    useDelay: 0
+    itemIconStyle: BigAction
+    icon:
+      sprite: /Textures/Interface/Alerts/bleed.rsi
+      state: bleed10
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:TerrorSpiderConsumeBodyActionEvent {}
     canTargetSelf: false
