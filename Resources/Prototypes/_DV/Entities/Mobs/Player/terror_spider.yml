@@ -97,9 +97,8 @@
     - TerrorSpiderCocoon2
     - TerrorSpiderCocoon3
     consumeDamageDealt:
-      damage:
-        types:
-          Bloodloss: 100
+      types:
+        Bloodloss: 100
   - type: Tag # TODO needed?
     tags:
     - DoorBumpOpener
