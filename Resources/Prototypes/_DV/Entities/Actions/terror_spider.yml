@@ -51,3 +51,21 @@
   - type: EntityTargetAction
     event: !type:TerrorSpiderConsumeBodyActionEvent {}
     canTargetSelf: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionTerrorSpiderLayEggs
+  name: Lay Eggs
+  description: Lay eggs in a cocoon-wrapped victim
+  components:
+  - type: Action
+    useDelay: 0
+    itemIconStyle: BigAction
+    icon:
+      sprite: _DV/Objects/Misc/spider_eggs.rsi
+      state: eggs
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:TerrorSpiderLayEggsActionEvent {}
+    canTargetSelf: false

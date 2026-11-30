@@ -141,6 +141,21 @@
       - ReagentId: Mechanotoxin
         Quantity: 5
 
+- type: entity
+  abstract: true
+  id: MobTerrorSpiderEggLayer
+  parent: MobTerrorSpider
+  components:
+  - type: UserInterface # for the egg laying radial menu
+    interfaces:
+      enum.EggTypeSelectUiKey.Key:
+        type: EggSelectMenuBoundUserInterface
+  - type: TerrorSpiderEggLayer
+    allowedEggTypes:
+    - MobRedTerrorSpider
+    - MobGrayTerrorSpider
+    - MobGreenTerrorSpider
+
 # https://github.com/ParadiseSS13/Paradise/blob/master/code/modules/mob/living/simple_animal/hostile/terror_spiders/red.dm
 - type: entity
   id: MobRedTerrorSpider
@@ -214,7 +229,7 @@
 
 - type: entity
   id: MobGreenTerrorSpider
-  parent: MobTerrorSpider
+  parent: MobTerrorSpiderEggLayer
   name: green terror spider
   description: An ominous-looking green spider. It has a small egg-sac attached to it, and dried blood stains on its carapace.
   components:

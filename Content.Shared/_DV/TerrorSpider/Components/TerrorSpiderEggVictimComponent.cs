@@ -6,5 +6,5 @@ namespace Content.Shared._DV.TerrorSpider.Components;
 public sealed partial class TerrorSpiderEggVictimComponent : Component
 {
     [DataField]
-    public List<ProtoId<EntityPrototype>> EggSpiderTypes;
+    public List<EntProtoId> EggSpiderTypes;
 }
