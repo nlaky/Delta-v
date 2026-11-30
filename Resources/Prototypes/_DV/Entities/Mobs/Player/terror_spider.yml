@@ -99,7 +99,7 @@
     consumeDamageDealt:
       types:
         Bloodloss: 100
-  - type: Tag # TODO needed?
+  - type: Tag
     tags:
     - DoorBumpOpener
     - FootstepSound
