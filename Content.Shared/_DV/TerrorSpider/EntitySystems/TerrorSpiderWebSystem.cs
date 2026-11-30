@@ -40,7 +40,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, ComponentShutdown>(OnComponentShutdown);
 
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebWrapActionEvent>(OnWrapAction);
-        SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebDoAfterEvent>(OnWebWrapDoAfter);
+        SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderWebWrapDoAfterEvent>(OnWebWrapDoAfter);
 
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderConsumeBodyActionEvent>(OnConsumeBodyAction);
         SubscribeLocalEvent<TerrorSpiderWebWrapperComponent, TerrorSpiderConsumeBodyDoAfterEvent>(OnConsumeDoAfter);
@@ -98,7 +98,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
         args.Handled = true;
 
         var success = _doAfter.TryStartDoAfter(
-            new DoAfterArgs(EntityManager, ent, ent.Comp.WrapTime, new TerrorSpiderWebDoAfterEvent(), ent, args.Target)
+            new DoAfterArgs(EntityManager, ent, ent.Comp.WrapTime, new TerrorSpiderWebWrapDoAfterEvent(), ent, args.Target)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -121,7 +121,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
             PopupType.LargeCaution);
     }
 
-    private void OnWebWrapDoAfter(Entity<TerrorSpiderWebWrapperComponent> ent, ref TerrorSpiderWebDoAfterEvent args)
+    private void OnWebWrapDoAfter(Entity<TerrorSpiderWebWrapperComponent> ent, ref TerrorSpiderWebWrapDoAfterEvent args)
     {
         if (args.Cancelled)
             return;
@@ -255,7 +255,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed partial class TerrorSpiderWebDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class TerrorSpiderWebWrapDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
 public sealed partial class TerrorSpiderConsumeBodyDoAfterEvent : SimpleDoAfterEvent;
