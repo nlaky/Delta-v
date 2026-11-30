@@ -226,7 +226,7 @@ public sealed partial class TerrorSpiderWebSystem : EntitySystem
             PopupType.LargeCaution);
 
         // steal their blood and deal damage
-        _bloodstream.TryBleedOut(victim.Value, ent.Comp.MaxBloodDrinkUnits);
+        _bloodstream.TryModifyBloodLevel(victim.Value, -ent.Comp.MaxBloodDrinkUnits);
         if (ent.Comp.ConsumeDamageDealt is { } damage)
             _damage.TryChangeDamage(victim.Value, damage);
 
