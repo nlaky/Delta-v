@@ -1,0 +1,241 @@
+- type: entity
+  abstract: true
+  parent: [ SimpleMobBase, MobCombat, BaseMobHemocyanin ] # TODO deal with hunger/thirst from SimpleMobBase
+  id: MobTerrorSpider
+  name: terror spider
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 300
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: spider
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+  - type: GhostRole
+    makeSentient: true
+    # TODO name, description, rules locale
+    name: terror spider
+    description: scary
+    rules: be evil
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+  - type: HTN
+    rootTask:
+      task: XenoCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        false
+      NavSmash: !type:Bool
+        true
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 20
+  - type: NightVision
+    color: "#808080"
+  - type: Puller
+    needsHands: false
+  - type: NoSlip
+  - type: Spider
+  - type: IgnoreSpiderWeb
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      types:
+        Poison: -0.07
+        Blunt: -0.03
+        Slash: -0.03
+        Piercing: -0.03
+        Heat: -0.03
+        Cold: -0.03
+        Shock: -0.03
+  - type: Speech
+    speechVerb: Arachnid
+    speechSounds: Arachnid
+    allowedEmotes: ['Click', 'Chitter', 'Hiss']
+  - type: Vocal
+    sounds:
+      Male: UnisexArachnid
+      Female: UnisexArachnid
+      Unsexed: UnisexArachnid
+  - type: TypingIndicator
+    proto: spider
+# TODO make this work with hivemind
+#  - type: ReplacementAccent
+#    accent: xeno
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - TerrorSpiderHiveMind
+  - type: ActiveRadio
+    globalRecieve: true
+    channels:
+    - TerrorSpiderHiveMind
+  - type: TerrorSpiderWebWrapper
+    cocoonPrototypes:
+    - TerrorSpiderCocoon1
+    - TerrorSpiderCocoon2
+    - TerrorSpiderCocoon3
+    consumeDamageDealt:
+      types:
+        Bloodloss: 100
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+
+- type: entity
+  abstract: true
+  id: MobTerrorSpiderDoorPry
+  parent: MobTerrorSpider
+  components:
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 2
+    useSound:
+      path: /Audio/Items/crowbar.ogg
+  - type: HTN
+    rootTask:
+      task: XenoCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+
+- type: entity
+  abstract: true
+  id: MobTerrorSpiderInjector
+  parent: MobTerrorSpider
+  components:
+  - type: MeleeChemicalInjector
+    transferAmount: 5
+    solution: melee
+  - type: SolutionRegeneration
+    solution: melee
+    generated:
+      reagents:
+      - ReagentId: Mechanotoxin
+        Quantity: 5
+
+- type: entity
+  abstract: true
+  id: MobTerrorSpiderEggLayer
+  parent: MobTerrorSpider
+  components:
+  - type: UserInterface # for the egg laying radial menu
+    interfaces:
+      enum.EggTypeSelectUiKey.Key:
+        type: EggSelectMenuBoundUserInterface
+  - type: TerrorSpiderEggLayer
+    allowedEggTypes:
+    - MobRedTerrorSpider
+    - MobGrayTerrorSpider
+    - MobGreenTerrorSpider
+
+# https://github.com/ParadiseSS13/Paradise/blob/master/code/modules/mob/living/simple_animal/hostile/terror_spiders/red.dm
+- type: entity
+  id: MobRedTerrorSpider
+  parent: MobTerrorSpiderDoorPry
+  name: red terror spider
+  description: An ominous-looking red spider, it has eight beady red eyes, and nasty, big, pointy fangs! It looks like it has a vicious streak a mile wide.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: spider
+      sprite: _DV/Mobs/TerrorSpiders/red.rsi
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: Spider
+    webPrototype: SpiderWebReinforced
+    webAction: ActionReinforcedSpiderWeb
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.0
+  - type: MeleeHealthDamageModifier
+    stages:
+      0:
+        decreasedIntoMessage: spider-enrage-lower
+        damage:
+          types:
+            Piercing: 15
+      1: # any damage
+        increasedIntoMessage: spider-enrage-stage-one
+        increasedPopupType: MediumCaution
+        decreasedIntoMessage: spider-enrage-lower
+        damage:
+          types:
+            Piercing: 25
+      100: # half health
+        increasedIntoMessage: spider-enrage-stage-two
+        increasedPopupType: LargeCaution
+        damage:
+          types:
+            Piercing: 35
+
+- type: entity
+  id: MobGrayTerrorSpider
+  parent: MobTerrorSpider
+  name: gray terror spider
+  description: An ominous-looking gray spider. It seems to blend into webs, making it hard to see.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: spider
+      sprite: _DV/Mobs/TerrorSpiders/gray.rsi
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: Spider
+    webPrototype: SpiderWebStealth
+    webAction: ActionStealthSpiderWeb
+  - type: Stealth
+    hadOutline: true
+  - type: StealthOnEntity
+    visibility: 0.25
+    entities:
+      tags:
+      - GreyTerrorSpiderStealth
+
+- type: entity
+  id: MobGreenTerrorSpider
+  parent: MobTerrorSpiderEggLayer
+  name: green terror spider
+  description: An ominous-looking green spider. It has a small egg-sac attached to it, and dried blood stains on its carapace.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: spider
+      sprite: _DV/Mobs/TerrorSpiders/green.rsi

@@ -40,3 +40,11 @@
   frequency: 3333
   color: "#646617"
   longRange: true
+
+- type: radioChannel
+  id: TerrorSpiderHiveMind
+  name: chat-radio-terror-spider-hive-mind
+  keycode: 'i'
+  frequency: 20004
+  color: "#eda93d"
+  longRange: true
