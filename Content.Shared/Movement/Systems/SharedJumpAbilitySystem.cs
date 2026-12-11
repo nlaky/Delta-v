@@ -1,6 +1,9 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Cloning.Events;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
@@ -21,8 +24,9 @@ public sealed partial class SharedJumpAbilitySystem : EntitySystem
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly DamageableSystem _damage = default!;
 
-    public override void Initialize()
+public override void Initialize()
     {
         base.Initialize();
 
@@ -54,6 +58,14 @@ public sealed partial class SharedJumpAbilitySystem : EntitySystem
     private void OnLeaperCollide(Entity<ActiveLeaperComponent> entity, ref StartCollideEvent args)
     {
         _stun.TryKnockdown(entity.Owner, entity.Comp.KnockdownDuration, force: true);
+
+        if (TryComp(entity, out JumpAbilityComponent? jump)
+            && jump.DamageOnCollide is not null)
+        {
+            // break your fucking legs
+            _damage.ChangeDamage(entity.Owner, jump.DamageOnCollide, true, origin: args.OtherEntity);
+        }
+
         RemCompDeferred<ActiveLeaperComponent>(entity);
     }
 

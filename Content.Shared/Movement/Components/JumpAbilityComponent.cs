@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared.Damage;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -61,6 +62,9 @@ public sealed partial class JumpAbilityComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public LocId? JumpFailedPopup = "jump-ability-failure";
+
+    [DataField]
+    public DamageSpecifier? DamageOnCollide;
 }
 
 public sealed partial class GravityJumpEvent : InstantActionEvent;
