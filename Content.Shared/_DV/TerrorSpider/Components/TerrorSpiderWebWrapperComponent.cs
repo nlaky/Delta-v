@@ -12,7 +12,7 @@ namespace Content.Shared._DV.TerrorSpider.Components;
 /// Allows an entity to wrap victims with the <see cref="TerrorSpiderWebWrappableComponent"/> in a web cocoon and consume them.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(TerrorSpiderWebSystem))]
+[Access(typeof(TerrorSpiderWebWrappingSystem))]
 public sealed partial class TerrorSpiderWebWrapperComponent : Component
 {
     /// <summary>

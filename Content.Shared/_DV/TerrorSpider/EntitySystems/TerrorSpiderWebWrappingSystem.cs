@@ -17,7 +17,8 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.TerrorSpider.EntitySystems;
 
-public sealed partial class TerrorSpiderWebSystem : EntitySystem
+// TODO break this into multiple files
+public sealed partial class TerrorSpiderWebWrappingSystem : EntitySystem
 {
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;

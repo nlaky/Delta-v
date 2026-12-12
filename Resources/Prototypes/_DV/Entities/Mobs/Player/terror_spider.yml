@@ -1,3 +1,5 @@
+# TODO this needs to not be a giant monolithic file
+
 - type: entity
   abstract: true
   parent: [ SimpleMobBase, MobCombat, BaseMobHemocyanin ] # TODO deal with hunger/thirst from SimpleMobBase
@@ -143,14 +145,14 @@
 
 - type: entity
   abstract: true
-  id: MobTerrorSpiderEggLayer
+  id: MobTerrorSpiderGroundEggLayer
   parent: MobTerrorSpider
   components:
   - type: UserInterface # for the egg laying radial menu
     interfaces:
       enum.EggTypeSelectUiKey.Key:
         type: EggSelectMenuBoundUserInterface
-  - type: TerrorSpiderEggLayer
+  - type: TerrorSpiderGroundEggLayer
     allowedEggTypes:
     - MobRedTerrorSpider
     - MobGrayTerrorSpider
@@ -229,7 +231,7 @@
 
 - type: entity
   id: MobGreenTerrorSpider
-  parent: MobTerrorSpiderEggLayer
+  parent: MobTerrorSpiderGroundEggLayer
   name: green terror spider
   description: An ominous-looking green spider. It has a small egg-sac attached to it, and dried blood stains on its carapace.
   components:

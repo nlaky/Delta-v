@@ -23,7 +23,7 @@ public sealed class EggSelectMenuBoundUserInterface : BoundUserInterface
     {
         base.Open();
 
-        if (!EntMan.TryGetComponent<TerrorSpiderEggLayerComponent>(Owner, out var comp))
+        if (!EntMan.TryGetComponent<TerrorSpiderGroundEggLayerComponent>(Owner, out var comp))
             return;
 
         _menu = this.CreateWindow<SimpleRadialMenu>();
@@ -32,7 +32,7 @@ public sealed class EggSelectMenuBoundUserInterface : BoundUserInterface
         _menu.SetButtons(GetButtons(comp));
     }
 
-    private List<RadialMenuOptionBase> GetButtons(TerrorSpiderEggLayerComponent comp)
+    private List<RadialMenuOptionBase> GetButtons(TerrorSpiderGroundEggLayerComponent comp)
     {
         List<RadialMenuOptionBase> list = new();
 
