@@ -1,17 +1,34 @@
 - type: entity
-  parent: BaseStructureDynamic
   id: TerrorSpiderEgg
+  name: terror egg cluster
+  description: A cluster of tiny spider eggs. They pulse with a strong inner life, and appear to have sharp thorns on the sides.
+#  placement: # TODO grid snap and overlap check?
+#    mode: SnapGridCenter
   components:
 #  - type: PlacementReplacement # TODO deal with placement (make it not suck)
 #    key: web
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Clickable
+  - type: Fixtures # TODO I was lazy and copied this from potted plants
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.20,-0.25,0.20,0.20"
+        density: 190
+        mask:
+        - HighImpassable
+  - type: Sprite
+    sprite: _DV/Objects/Misc/spider_eggs.rsi
+    state: eggs
   - type: MeleeSound
     soundGroups:
       Brute:
         path:
           "/Audio/Weapons/slash.ogg"
-  - type: Sprite
-    sprite: _DV/Objects/Misc/spider_eggs.rsi
-    state: eggs
   - type: Damageable
     damageModifierSet: Gingerbread # TODO
   - type: Injurable
@@ -38,12 +55,3 @@
       - !type:PlaySoundBehavior
         sound:
           path: /Audio/Effects/plant_rustle.ogg
-  - type: Fixtures # TODO I was lazy and copied this from potted plants
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.20,-0.25,0.20,0.20"
-        density: 190
-        mask:
-        - HighImpassable

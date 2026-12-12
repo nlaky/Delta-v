@@ -21,5 +21,9 @@ public sealed partial class TerrorSpiderGroundEggComponent : Component
     [AutoPausedField]
     public TimeSpan HatchTime;
 
-    // TODO hatchlings
+    /// <summary>
+    /// The hatchling that will be used
+    /// </summary>
+    [DataField]
+    public EntProtoId HatchlingProto;
 }
