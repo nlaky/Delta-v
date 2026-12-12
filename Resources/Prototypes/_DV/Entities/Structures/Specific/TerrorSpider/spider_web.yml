@@ -6,6 +6,8 @@
   components:
   - type: Flammable
     fireSpread: false
+  - type: Damageable
+    damageModifierSet: Web
   - type: Destructible
     thresholds:
     - trigger:

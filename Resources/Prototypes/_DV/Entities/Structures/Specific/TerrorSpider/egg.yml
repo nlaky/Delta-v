@@ -1,0 +1,49 @@
+- type: entity
+  parent: BaseStructureDynamic
+  id: TerrorSpiderEgg
+  components:
+#  - type: PlacementReplacement # TODO deal with placement (make it not suck)
+#    key: web
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path:
+          "/Audio/Weapons/slash.ogg"
+  - type: Sprite
+    sprite: _DV/Objects/Misc/spider_eggs.rsi
+    state: eggs
+  - type: Damageable
+    damageModifierSet: Gingerbread # TODO
+  - type: Injurable
+  - type: Temperature
+  - type: TemperatureDamage
+    heatDamage:
+      types:
+        Heat: 5
+    coldDamage: {}
+    coldDamageThreshold: 0
+  - type: Flammable
+    fireSpread: true
+    damage:
+      types:
+        Heat: 5
+  - type: Destructible # TODO
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/plant_rustle.ogg
+  - type: Fixtures # TODO I was lazy and copied this from potted plants
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.20,-0.25,0.20,0.20"
+        density: 190
+        mask:
+        - HighImpassable
