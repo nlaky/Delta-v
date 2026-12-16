@@ -9,11 +9,10 @@ namespace Content.Shared._DV.TerrorSpider.EntitySystems;
 
 public abstract partial class SharedTerrorSpiderGroundEggSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly TerrorSpiderWebWrappingSystem _webWrapping = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
     {

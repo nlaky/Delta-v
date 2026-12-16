@@ -7,7 +7,7 @@ namespace Content.Server._DV.TerrorSpider.EntitySystems;
 
 public sealed partial class TerrorSpiderGroundEggSystem : SharedTerrorSpiderGroundEggSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
