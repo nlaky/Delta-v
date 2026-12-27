@@ -173,6 +173,7 @@
   - type: Carriable
   - type: GrappleTarget # Allow targets to be grappled
   - type: RMCSetPose # RMC pose port
+  - type: TerrorSpiderWebWrappable
   # DeltaV End.
 
 - type: entity
@@ -231,7 +232,6 @@
     thermalRegulationTemperatureThreshold: 2
   - type: Perishable
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
